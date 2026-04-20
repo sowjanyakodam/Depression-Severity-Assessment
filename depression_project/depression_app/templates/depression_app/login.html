@@ -1,0 +1,73 @@
+{% extends 'depression_app/base.html' %}
+{% load static %}
+{% block content %}
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="login-card p-4 shadow-sm rounded bg-white" style="width: 100%; max-width: 400px;">
+        <h4 class="mb-1 text-primary fw-bold">Log In To Your Account</h4>
+        <p class="text-muted mb-4" style="font-size: 0.9rem;">Sign in to save your own collection of tools and articles.</p>
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            {% if error_message %}
+                <div class="alert alert-danger">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check remember-me">
+                    <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                    <label class="form-check-label" for="remember">Remember me</label>
+                </div>
+                <div class="extra-links">
+                    <a href="#">Forgot Password</a> | <a href="{% url 'register' %}">Sign Up</a>
+                </div>
+            </div>
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-login btn-primary">Log In</button>
+            </div>
+        </form>
+        <hr>
+        <div class="d-grid">
+            <div id="g_id_signin"></div> <!-- This will be replaced by the Google button -->
+        </div>
+    </div>
+</div>
+<script>
+  // Replace with your Google OAuth Client ID
+  const client_id = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+  function handleCredentialResponse(response) {
+    // This is the ID token you should send to your server for validation and login
+    console.log('Encoded JWT ID token: ' + response.credential);
+    // For demo: alert success
+    alert('Google sign-in successful! Check console for token.');
+    // TODO: Send this token to your backend for verification and login processing.
+  }
+  window.onload = function () {
+    google.accounts.id.initialize({
+      client_id: client_id,
+      callback: handleCredentialResponse,
+      ux_mode: 'popup'  // show the accounts chooser popup on button click
+    });
+    google.accounts.id.renderButton(
+      document.getElementById('g_id_signin'),
+      {
+        theme: 'outline',
+        size: 'large',
+        text: 'signin_with',
+        shape: 'rectangular'
+      }
+    );
+    // Optional: Automatically prompt the user to select account or login
+    // google.accounts.id.prompt();
+  }
+</script>
+{% endblock %}
+

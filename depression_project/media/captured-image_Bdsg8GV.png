@@ -1,0 +1,218 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FaceFeel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="/static/images/FaceFeel.png" alt="Happy Minds Logo" class="logo">
+            <div class="brand-text">
+                <h1>Face Feel</h1>
+                <p>Where Wellness Meets Joy!</p>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#about">About</a></li>
+                <li><a href="/test/">Test</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/login/"><i class="fa fa-user"></i> Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    
+<div class="container py-5 d-flex justify-content-center align-items-center">
+    <div class="card shadow-sm p-4 rounded text-center" style="max-width: 500px; width: 100%;">
+
+        <!-- Privacy note -->
+        <div class="alert alert-info d-flex align-items-center" role="alert">
+            <i class="bi bi-lock-fill me-2"></i>
+            Your photos are private by default and not visible to anyone but yourself.
+        </div>
+
+        <!-- Title -->
+        <h3 class="mb-4 text-primary fw-bold">Depression Level Detector</h3>
+
+        <!-- Camera Icon -->
+        <div class="text-center mb-3">               
+                <img id="camera-icon" src="/static/images/camera.png" alt="Camera Icon" style="width: 80px; cursor: pointer;" class="img-fluid">
+            <input type="file" name="image" id="image-upload" accept="image/*" capture="environment" style="display: none;" required>
+        </div>
+        
+        
+        
+
+        <!-- Instruction line -->
+        <p class="text-muted">Take a selfie photo and click on <strong>Detect Now</strong></p>
+
+        <!-- Hidden Camera Trigger Icon -->
+        <img id="camera-icon" src="/static/images/camera.png" alt="Camera Icon" style="display: none;">
+
+        <!-- Video stream for live camera -->
+        <video id="video" autoplay style="display: none; width: 100%; max-height: 300px;"></video>
+
+        <!-- Canvas to capture image from video -->
+        <canvas id="canvas" style="display: none;"></canvas>
+
+        <!-- Button to capture photo -->
+        <button id="captureButton" type="button" class="btn btn-secondary mt-2" style="display: none;">Capture Photo</button>
+
+
+        <!-- Upload Button -->
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="hidden" name="csrfmiddlewaretoken" value="liy1laOEcseoo3mFxdaPkI0lIT6M9YoEpw7DU6jyEXC0UnQLfTuTl5wafXhYeZfV">
+            <label for="image-upload" class="btn btn-primary mb-3">or upload a photo</label>
+            <input type="file" name="image" id="image-upload" accept="image/*" style="display: none;" required>
+
+            <!-- Detect Button -->
+            <button type="button" id="detectButton" class="btn btn-info fw-bold">Detect Now</button>
+        </form>
+
+        <!-- Image Preview -->
+        <div id="imagePreview" class="mt-3" style="display: none;">
+            <h5>Image Preview:</h5>
+            <img id="preview" src="" alt="Image Preview" style="max-width: 100%; height: auto;">
+        </div>
+        
+
+        <!-- Results Section -->
+        <div id="results" class="mt-4"></div>
+
+        <!-- Instructions -->
+        <ul class="text-start small text-muted px-3 mt-4" style="font-size: 0.85rem;">
+            <li>Look straight into the camera with your face centered.</li>
+            <li>Maintain a neutral expression.</li>
+            <li>Keep hair pulled back and ears visible.</li>
+            <li>Hold the camera at arm's length for a natural perspective.</li>
+            <li>Ensure good lighting; avoid harsh shadows or direct sunlight.</li>
+            <li>Keep your head straight and aligned with the camera.</li>
+            <li>Avoid accessories like glasses or caps.</li>
+        </ul>
+
+    </div>
+</div>
+
+<script>
+    const imageInput = document.getElementById('image-upload');
+    const preview = document.getElementById('preview');
+    const imagePreview = document.getElementById('imagePreview');
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const captureButton = document.getElementById('captureButton');
+    const detectButton = document.getElementById('detectButton');
+    const cameraIcon = document.getElementById('camera-icon');
+
+    // Show image preview when a file is selected
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                imagePreview.style.display = 'block';  // Show the preview div
+                video.style.display = 'none'; // Hide video if file is selected
+            }
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';  // Hide the preview if no file is selected
+        }
+    });
+
+    // Function to start the camera
+    function startCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true })
+
+            .then(stream => {
+                video.srcObject = stream;
+                video.style.display = 'block'; // Show the video element
+                captureButton.style.display = 'block'; // Show the capture button
+                imagePreview.style.display = 'none'; // Hide image preview if camera is active
+            })
+            .catch(err => {
+                console.error("Error accessing the camera: ", err);
+            });
+    }
+
+    // Event listener for the camera icon
+    cameraIcon.addEventListener('click', function() {
+        startCamera();
+    });
+
+    // Capture photo from the video stream
+    captureButton.addEventListener('click', function() {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const context = canvas.getContext('2d');
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = canvas.toDataURL('image/png'); // Get the image data as a PNG
+
+        // Display the captured image in the preview
+        preview.src = imageData;
+        preview.style.display = 'block'; // Show the preview image
+
+        // Stop the video stream after capturing
+        const stream = video.srcObject;
+        const tracks = stream.getTracks();
+        tracks.forEach(track => track.stop());
+        video.style.display = 'none'; // Hide the video element
+        captureButton.style.display = 'none'; // Hide the capture button
+    });
+
+    // Detect button functionality
+    detectButton.addEventListener('click', function() {
+        if (preview.src) {
+            const formData = new FormData();
+            // Convert the image data URL to a Blob
+            fetch(preview.src)
+                .then(res => res.blob())
+                .then(blob => {
+                    formData.append('image', blob, 'captured-image.png');
+
+                    fetch("/predict/", {  // Adjust the URL if necessary
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRFToken': 'liy1laOEcseoo3mFxdaPkI0lIT6M9YoEpw7DU6jyEXC0UnQLfTuTl5wafXhYeZfV'  // Include CSRF token for security
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Display the results returned from the server
+                            document.getElementById('results').innerHTML = `<p>${data.message}</p>`;
+                        } else {
+                            document.getElementById('results').innerHTML = `<p>Error: ${data.error}</p>`;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        document.getElementById('results').innerHTML = `<p>An error occurred while processing the image.</p>`;
+                    });
+                });
+        } else {
+            alert('Please capture a photo or select an image to upload.');
+        }
+    });
+</script>
+
+    <!-- Optional Bootstrap JS for Carousel functionality -->
+    <!-- Footer -->
+<footer class="text-center py-4 bg-dark text-white">
+    <p>&copy; 2025 MindCheck. All rights reserved.</p>
+</footer>
+<!-- Bootstrap JS (requires Popper.js) -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends 'depression_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center">User Profile</h2>
+
+    <div class="profile-box">
+
+        <!-- Basic Info -->
+        <h4 class="mb-3">Basic Details</h4>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="John Doe">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" placeholder="john@example.com">
+            </div>
+            <div class="col-md-6 mt-3">
+                <label class="form-label">Gender</label>
+                <select class="form-control" name="gender">
+                    <option value="" disabled selected>Select your gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <h4 class="mt-5">Depression Test History</h4>
+        <div class="mb-3">
+            <a href="{% url 'history' %}" class="btn btn-outline-primary">View History</a>
+        </div>
+
+        <!-- Feedback Section -->
+        <h4 class="mt-5">Feedback</h4>
+        {% if user_feedback %}
+            <div class="alert alert-success">
+                <strong>Your Feedback:</strong><br>
+                {{ user_feedback }}
+            </div>
+        {% else %}
+            <form method="POST" action="{% url 'profile' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="feedback" class="form-label">Give Your Feedback Here</label>
+                    <textarea name="feedback" id="feedback" class="form-control" rows="3" placeholder="Enter your feedback..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Feedback</button>
+            </form>
+        {% endif %}
+
+        <form action="{% url 'logout' %}" method="post" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

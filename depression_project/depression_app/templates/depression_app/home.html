@@ -1,0 +1,386 @@
+{% extends 'depression_app/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+    <section class="hero-message">
+        <h2>Your Emotions Matter.</h2>
+        <p>Discover how you're truly feeling — FaceFeel gently guides you toward better emotional awareness and well-being. Start with a short, supportive check-in.</p>
+    </section>
+
+    <section class="split-section">
+        <!-- Carousel / Image on Left -->
+        <div class="left-carousel">
+            <div id="emotionCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{% static 'images/d3.jpg' %}" class="d-block w-100" alt="Slide 1">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="font-style: italic;">Recognize Emotions</h5>
+                            <p style="font-style: italic;">Our system analyzes subtle facial cues.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item active">
+                        <img src="{% static 'images/d1.jpg' %}" class="d-block w-100" alt="Slide 1">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="font-style: italic;">Recognize Emotions</h5>
+                            <p style="font-style: italic;">Our system analyzes subtle facial cues.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item active">
+                        <img src="{% static 'images/d2.avif' %}" class="d-block w-100" alt="Slide 1">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="font-style: italic;">Recognize Emotions</h5>
+                            <p style="font-style: italic;">Our system analyzes subtle facial cues.</p>
+                        </div>
+                    </div>
+                    <!-- Add more slides as needed -->
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#emotionCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#emotionCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    
+        <!-- Text on Right -->
+        <div class="right-content">
+            <h2 class="text-primary">Depression Test</h2>
+            <p>Wondering if it's just a phase or something deeper? Take our quick emotional wellness test.</p>
+            <a href="{% url 'test' %}" class="btn btn-primary">Begin Test</a>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center mb-5 fw-bold">About Depression</h2>
+      
+          <!-- Section 1: What is Depression -->
+          <div class="row align-items-center mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img src="{% static 'images/p1.png' %}" class="img-fluid rounded uniform-image" alt="What is Depression?">
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-semibold">What is Depression?</h4>
+              <p>
+                Depression is a medically recognized mental health disorder that impacts how you think, feel, and act. It causes persistent feelings of sadness, hopelessness, and a loss of interest in activities you once enjoyed. It can also manifest physically — affecting sleep, appetite, energy levels, and even immune function.
+              </p>
+              <p>
+                Clinical depression differs from normal sadness or grief. It often persists for weeks, months, or even years if left untreated. It's one of the leading causes of disability worldwide, affecting people of all ages, backgrounds, and walks of life.
+              </p>
+            </div>
+          </div>
+      
+          <!-- Section 2: Causes of Depression -->
+          <div class="row align-items-center mb-5 flex-md-row-reverse">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img src="{% static 'images/p2.png' %}" class="img-fluid rounded uniform-image" alt="Causes of Depression">
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-semibold">What Causes Depression?</h4>
+              <p>
+                Depression often results from a complex interaction of biological, psychological, and environmental factors. Common causes include:
+              </p>
+              <ul>
+                <li>Imbalance in brain chemicals (neurotransmitters like serotonin and dopamine)</li>
+                <li>Chronic stress or traumatic experiences</li>
+                <li>Genetic predisposition or family history</li>
+                <li>Medical conditions (e.g., thyroid disorders, chronic pain)</li>
+                <li>Substance abuse or medication side effects</li>
+              </ul>
+              <p>
+                Often, there isn’t a single "cause" — depression is multifactorial, and can affect anyone regardless of background.
+              </p>
+            </div>
+          </div>
+      
+          <!-- Section 3: Common Symptoms -->
+          <div class="row align-items-center mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img src="{% static 'images/p3.png' %}" class="img-fluid rounded uniform-image" alt="Symptoms of Depression">
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-semibold">Common Symptoms</h4>
+              <p>Depression may look different in each person, but common signs include:</p>
+              <ul>
+                <li>Persistent sadness, anxiety, or "emptiness"</li>
+                <li>Loss of interest in hobbies or relationships</li>
+                <li>Fatigue, low energy, or sleep disturbances</li>
+                <li>Appetite or weight changes</li>
+                <li>Difficulty concentrating, remembering, or decision-making</li>
+                <li>Feelings of worthlessness or guilt</li>
+                <li>Thoughts of death or suicide</li>
+              </ul>
+              <p>Experiencing multiple of these symptoms over two weeks may indicate clinical depression.</p>
+            </div>
+          </div>
+      
+          <!-- Section 4: Coping & Management -->
+          <div class="row align-items-center mb-5 flex-md-row-reverse">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img src="{% static 'images/p4.png' %}" class="img-fluid rounded uniform-image" alt="Symptoms of Depression">
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-semibold">Coping and Self-Care Strategies</h4>
+              <p>While professional support is crucial, personal coping strategies can support recovery:</p>
+              <ul>
+                <li>Establish a regular sleep and meal schedule</li>
+                <li>Practice mindfulness, yoga, or meditation daily</li>
+                <li>Engage in light exercise or nature walks</li>
+                <li>Reduce social media and screen time</li>
+                <li>Stay socially connected with trusted friends or family</li>
+              </ul>
+              <p>Self-care isn't a cure, but it plays a vital role in stabilizing day-to-day mental health.</p>
+            </div>
+          </div>
+      
+          <!-- Section 5: Treatment Options -->
+          <div class="row align-items-center mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img src="{% static 'images/p5.png' %}" class="img-fluid rounded uniform-image" alt="Treatment Options">
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-semibold">Treatment Options</h4>
+              <p>Effective treatments are available, including:</p>
+              <ul>
+                <li><strong>Psychotherapy:</strong> Cognitive Behavioral Therapy (CBT), interpersonal therapy, etc.</li>
+                <li><strong>Medications:</strong> Antidepressants (SSRIs, SNRIs) prescribed by a psychiatrist</li>
+                <li><strong>Lifestyle interventions:</strong> Exercise, diet, and sleep hygiene</li>
+                <li><strong>Alternative therapies:</strong> Music therapy, journaling, art therapy</li>
+              </ul>
+              <p>
+                A customized treatment plan under professional supervision is the most effective route to recovery.
+              </p>
+            </div>
+          </div>
+      
+          <!-- Section 6: Support Systems & Helplines -->
+          
+      
+        </div>
+      </section>
+
+
+
+<section id="feedback" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">What People Are Saying</h2>
+        <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="d-flex justify-content-center">
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Rohit Kumar</h5>
+                                <p class="card-text">"The test was insightful and helped me reflect on my emotions."</p>
+                                <div class="text-warning">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Ayesha Singh</h5>
+                                <p class="card-text">"Really simple and effective. Loved the clarity it gave me."</p>
+                                <div class="text-warning">
+                                    ★★★★☆
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="d-flex justify-content-center">
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Neeraj Patel</h5>
+                                <p class="card-text">"Great tool for early detection. I recommend it to friends."</p>
+                                <div class="text-warning">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Simran Kaur</h5>
+                                <p class="card-text">"Very professional and easy to understand results."</p>
+                                <div class="text-warning">
+                                    ★★★★☆
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="d-flex justify-content-center">
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Aditya Jain</h5>
+                                <p class="card-text">"This helped me seek help at the right time. Thank you!"</p>
+                                <div class="text-warning">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mx-3" style="width: 20rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Fatima Noor</h5>
+                                <p class="card-text">"A must-use for anyone unsure about their mental state."</p>
+                                <div class="text-warning">
+                                    ★★★★☆
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<section id="faq" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+
+        <div class="accordion" id="faqAccordion">
+
+            <!-- Q1 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                        Can the Clinical Depression Test diagnose depression?
+                    </button>
+                </h2>
+                <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        No. It is a screening tool that helps identify symptoms but doesn't replace a clinical diagnosis.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                        What are the benefits of taking the Clinical Depression Test?
+                    </button>
+                </h2>
+                <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        It can help you better understand your mood and whether you may need to seek help.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                        Is the Clinical Depression Test suitable for all ages?
+                    </button>
+                </h2>
+                <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, but results should be interpreted differently for children and older adults.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                        How accurate is the Clinical Depression Test?
+                    </button>
+                </h2>
+                <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        It’s a validated screening tool, but not a substitute for professional evaluation.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                        Should I retake the Clinical Depression Test periodically?
+                    </button>
+                </h2>
+                <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes. Retaking it can help track changes in your mood over time.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading6">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6">
+                        Will my results be stored or shared?
+                    </button>
+                </h2>
+                <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        No. Your responses are confidential and not saved unless you consent.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading7">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7">
+                        What should I do if my results show signs of depression?
+                    </button>
+                </h2>
+                <div id="collapse7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Consider speaking with a therapist or counselor. Your test result is a first step, not a diagnosis.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading8">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8">
+                        Is the test available in different languages?
+                    </button>
+                </h2>
+                <div id="collapse8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Currently, the test is only available in English. Other languages may be added in future updates.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+    
+
+

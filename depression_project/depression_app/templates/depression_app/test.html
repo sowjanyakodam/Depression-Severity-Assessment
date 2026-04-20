@@ -1,0 +1,253 @@
+{% extends 'depression_app/base.html' %}
+{% load static %}
+
+{% block title %}Depression Level Detector{% endblock %}
+
+{% block content %}
+<div class="container shadow-sm" style="max-width: 500px; margin-top: 60px; background: white; border-radius: 16px; padding: 30px 40px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <div style="background-color: #d0ebff; color: #1c7ed6; border-radius: 8px; padding: 15px; margin-bottom: 25px; font-weight: 500; text-align: center;">
+        Your photos are private by default and not visible to anyone but yourself.
+    </div>
+
+    <h1 style="font-weight: 700; color: #0d6efd; margin-bottom: 20px; text-align: center; font-size: 2.2rem; letter-spacing: 1.5px;">Depression Level Detector</h1>
+
+    <!-- Camera Icon to open camera -->
+    <div style="text-align: center; margin-bottom: 25px;">
+        <img id="camera-icon" src="{% static 'images/camera.png' %}" alt="Camera Icon" style="width: 60px; filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1)); cursor: pointer; transition: transform 0.3s ease;" />
+        <input type="file" name="image" id="image-upload" accept="image/*" capture="environment" style="display: none;" required>
+    </div>
+
+    <p style="text-align: center; margin-bottom: 1.5rem;">Take a selfie photo and click on <strong>Detect Now</strong></p>
+
+    <!-- Video stream for live camera -->
+    <video id="video" autoplay style="display: none; width: 100%; max-height: 300px; border-radius: 12px; margin-bottom: 15px;"></video>
+
+    <!-- Canvas to capture image from video -->
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <!-- Button to capture photo -->
+    <div style="text-align: center; margin-bottom: 15px;">
+        <button id="captureButton" type="button" style="display: none; background-color: #6c757d; color: white; font-weight: 600; padding: 10px 24px; border-radius: 8px; border: none;">Capture Photo</button>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 1rem;">
+        <label for="image-upload" style="background-color: #0d6efd; color: white; font-weight: 600; padding: 10px 24px; border-radius: 8px; cursor: pointer;">or upload a photo</label>
+        {% if user.is_authenticated %}
+    <button id="detectButton" style="background-color: #0dcaf0; color: #000; font-weight: 700; padding: 10px 24px; border-radius: 8px; border: none;">Detect Now</button>
+{% else %}
+    <a href="{% url 'login' %}" class="btn btn-warning" style="font-weight: 700; padding: 10px 24px; border-radius: 8px; border: none;">Login to Detect</a>
+{% endif %}
+
+    </div>
+
+    <!-- Image Preview -->
+    <div id="imagePreview" style="display: none; text-align: center; margin-bottom: 15px;">
+        <h5>Image Preview:</h5>
+        <img id="preview" src="" alt="Image Preview" style="max-width: 100%; height: auto; border-radius: 12px;">
+    </div>
+
+    {% if error %}
+        <div style="color: red; font-weight: 600; margin-bottom: 15px;">{{ error }}</div>
+    {% endif %}
+
+    <div id="results" style="margin-top: 20px; font-weight: 600; text-align: center; color: #0d6efd;"></div>
+
+    <ul style="padding-left: 20px; margin-top: 15px; color: #555; font-size: 0.9rem; line-height: 1.5;">
+        <li>Look straight into the camera with your face centered.</li>
+        <li>Maintain a neutral expression.</li>
+        <li>Keep hair pulled back and ears visible.</li>
+        <li>Hold the camera at arm's length for a natural perspective.</li>
+        <li>Ensure good lighting; avoid harsh shadows or direct sunlight.</li>
+        <li>Keep your head straight and aligned with the camera.</li>
+        <li>Avoid accessories like glasses or caps.</li>
+    </ul>
+</div>
+<section id="feedback" aria-labelledby="feedback-heading" style="background: #ffffff; padding: 4rem 1.5rem; max-width: 700px; margin: 3rem auto; border-radius: 0.75rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); font-family: 'Inter', system-ui, sans-serif; color: #374151;">
+  <h2 id="feedback-heading" style="font-size: 2.75rem; font-weight: 700; margin-bottom: 1rem; color: #111827;">Your Feedback Matters</h2>
+  <p style="color: #6b7280; font-size: 1rem; margin-bottom: 2rem;">Please share your experience with our depression severity detection tool to help us improve.</p>
+  <form id="feedback-form" novalidate>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.5rem;">
+      <label for="name" style="font-weight: 600; font-size: 1rem; color: #111827;">Name <span aria-hidden="true" style="color: #ef4444;">*</span></label>
+      <input type="text" id="name" name="name" aria-required="true" required style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1.5px solid #d1d5db; font-size: 1rem; transition: border-color 0.3s ease; outline-offset: 2px;" placeholder="Your full name" />
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.5rem;">
+      <label for="email" style="font-weight: 600; font-size: 1rem; color: #111827;">Email <small style="font-weight: 400; color: #9ca3af;">(optional)</small></label>
+      <input type="email" id="email" name="email" style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1.5px solid #d1d5db; font-size: 1rem; transition: border-color 0.3s ease; outline-offset: 2px;" placeholder="you@example.com" />
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.5rem;">
+      <label for="rating" style="font-weight: 600; font-size: 1rem; color: #111827;">Rating <span aria-hidden="true" style="color: #ef4444;">*</span></label>
+      <select id="rating" name="rating" aria-required="true" required style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1.5px solid #d1d5db; font-size: 1rem; transition: border-color 0.3s ease; outline-offset: 2px; max-width: 150px;">
+        <option value="" disabled selected>Select a rating</option>
+        <option value="5">★★★★★ - Excellent</option>
+        <option value="4">★★★★ - Good</option>
+        <option value="3">★★★ - Average</option>
+        <option value="2">★★ - Poor</option>
+        <option value="1">★ - Very Poor</option>
+      </select>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem;">
+      <label for="message" style="font-weight: 600; font-size: 1rem; color: #111827;">Your Feedback <span aria-hidden="true" style="color: #ef4444;">*</span></label>
+      <textarea id="message" name="message" aria-required="true" required rows="5" style="resize: vertical; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1.5px solid #d1d5db; font-size: 1rem; font-family: inherit; transition: border-color 0.3s ease; outline-offset: 2px;" placeholder="Share your thoughts here..."></textarea>
+    </div>
+    <button type="submit" style="background-color: #111827; color: white; font-weight: 700; font-size: 1.125rem; padding: 1rem 2rem; border-radius: 0.75rem; border: none; cursor: pointer; transition: background-color 0.3s ease, transform 0.3s ease;" aria-label="Submit feedback form">Submit Feedback</button>
+    <p id="form-status" role="alert" style="margin-top: 1rem; font-weight: 600; color: #16a34a; display: none;"></p>
+  </form>
+</section>
+
+<script>
+    const imageInput = document.getElementById('image-upload');
+    const preview = document.getElementById('preview');
+    const imagePreview = document.getElementById('imagePreview');
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const captureButton = document.getElementById('captureButton');
+    const detectButton = document.getElementById('detectButton');
+    const cameraIcon = document.getElementById('camera-icon');
+    const form = document.getElementById('feedback-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();  
+    status.style.display = 'none';
+    const name = form.name.value.trim();
+    const rating = form.rating.value;
+    const message = form.message.value.trim();
+    if (!name) {
+      alert('Please enter your name.');
+      form.name.focus();
+      return;
+    }
+    if (!rating) {
+      alert('Please select a rating.');
+      form.rating.focus();
+      return;
+    }
+    if (!message) {
+      alert('Please enter your feedback.');
+      form.message.focus();
+      return;
+    }
+    // Simulate sending feedback - replace this with actual API call if needed
+    setTimeout(() => {
+      form.reset();
+      status.textContent = 'Thank you for your valuable feedback!';
+      status.style.color = '#16a34a';
+      status.style.display = 'block';
+      form.name.focus();
+    }, 700);
+  });
+
+    // Show image preview when a file is selected
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                imagePreview.style.display = 'block';  // Show preview
+                video.style.display = 'none'; // Hide video
+                captureButton.style.display = 'none'; // Hide capture button
+            }
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';
+        }
+    });
+
+    // Start camera stream
+    function startCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                video.style.display = 'block'; // Show video
+                captureButton.style.display = 'inline-block'; // Show capture button
+                imagePreview.style.display = 'none'; // Hide image preview
+            })
+            .catch(err => {
+                console.error("Error accessing the camera: ", err);
+                alert('Cannot access camera. Please allow permission or use upload option.');
+            });
+    }
+
+    // When camera icon clicked, start camera
+    cameraIcon.addEventListener('click', () => {
+        startCamera();
+    });
+
+    // Capture photo from video stream
+    captureButton.addEventListener('click', () => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = canvas.toDataURL('image/png');
+
+        preview.src = imageData;
+        console.log(preview.src);
+        imagePreview.style.display = 'block';
+
+        // Stop all video tracks
+        const stream = video.srcObject;
+        stream.getTracks().forEach(track => track.stop());
+
+        video.style.display = 'none';
+        captureButton.style.display = 'none';
+    });
+
+    detectButton.addEventListener('click', () => {
+    if (!preview.src) {
+        alert('Please capture a photo or select an image to upload.');
+        return;
+    }
+
+    function dataURLtoBlob(dataurl) {
+        const arr = dataurl.split(','), mime = arr[0].match(/:(.*?);/)[1],
+        bstr = atob(arr[1]), n = bstr.length, u8arr = new Uint8Array(n);
+        for (let i = 0; i < n; i++) {
+            u8arr[i] = bstr.charCodeAt(i);
+        }
+        return new Blob([u8arr], { type: mime });
+    }
+
+    const formData = new FormData();
+    const blob = dataURLtoBlob(preview.src);
+    formData.append('image', blob, 'captured-image.png');
+
+    fetch("{% url 'predict' %}", {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            let severity = data.severity_result?.toLowerCase() || '';
+            let styledSeverity = '';
+
+            if (severity.includes('severe')) {
+                styledSeverity = `<span style="color:#d9534f; font-weight:bold; background:#f8d7da; padding:6px 10px; border-radius:5px; border:1px solid #d43f3a;">🔥 ${data.severity_result}</span>`;
+            } else if (severity.includes('moderate')) {
+                styledSeverity = `<span style="color:#f0ad4e; font-weight:bold; background:#fcf8e3; padding:6px 10px; border-radius:5px; border:1px solid #d8b054;">⚠️ ${data.severity_result}</span>`;
+            } else if (severity.includes('mild')) {
+                styledSeverity = `<span style="color:#5cb85c; font-weight:bold; background:#dff0d8; padding:6px 10px; border-radius:5px; border:1px solid #4cae4c;">✅ ${data.severity_result}</span>`;
+            } else if (severity.includes('no depression')) {
+                styledSeverity = `<span style="color:#0275d8; font-weight:bold; background:#d9edf7; padding:6px 10px; border-radius:5px; border:1px solid #46b8da;">🧘 ${data.severity_result}</span>`;
+            } else {
+                styledSeverity = `<span>${data.severity_result}</span>`;
+            }
+
+            document.getElementById('results').innerHTML = styledSeverity;
+        } else {
+            document.getElementById('results').innerHTML = `<span style="color:red;">${data.error || 'An error occurred.'}</span>`;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('results').innerHTML = `<span style="color:red;">Failed to send image. Please try again.</span>`;
+    });
+});
+
+</script>
+{% endblock %}

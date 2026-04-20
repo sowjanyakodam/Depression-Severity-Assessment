@@ -1,0 +1,114 @@
+{% extends 'depression_app/base.html' %}
+{% load static %}
+{% block content %}
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">About Depression</h2>
+  
+      <!-- Section 1: What is Depression -->
+      <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/p1.png' %}" class="img-fluid rounded uniform-image" alt="What is Depression?">
+        </div>
+        <div class="col-md-6">
+          <h4 class="fw-semibold">What is Depression?</h4>
+          <p>
+            Depression is a medically recognized mental health disorder that impacts how you think, feel, and act. It causes persistent feelings of sadness, hopelessness, and a loss of interest in activities you once enjoyed. It can also manifest physically — affecting sleep, appetite, energy levels, and even immune function.
+          </p>
+          <p>
+            Clinical depression differs from normal sadness or grief. It often persists for weeks, months, or even years if left untreated. It's one of the leading causes of disability worldwide, affecting people of all ages, backgrounds, and walks of life.
+          </p>
+        </div>
+      </div>
+  
+      <!-- Section 2: Causes of Depression -->
+      <div class="row align-items-center mb-5 flex-md-row-reverse">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/p2.png' %}" class="img-fluid rounded uniform-image" alt="Causes of Depression">
+        </div>
+        <div class="col-md-6">
+          <h4 class="fw-semibold">What Causes Depression?</h4>
+          <p>
+            Depression often results from a complex interaction of biological, psychological, and environmental factors. Common causes include:
+          </p>
+          <ul>
+            <li>Imbalance in brain chemicals (neurotransmitters like serotonin and dopamine)</li>
+            <li>Chronic stress or traumatic experiences</li>
+            <li>Genetic predisposition or family history</li>
+            <li>Medical conditions (e.g., thyroid disorders, chronic pain)</li>
+            <li>Substance abuse or medication side effects</li>
+          </ul>
+          <p>
+            Often, there isn’t a single "cause" — depression is multifactorial, and can affect anyone regardless of background.
+          </p>
+        </div>
+      </div>
+  
+      <!-- Section 3: Common Symptoms -->
+      <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/p3.png' %}" class="img-fluid rounded uniform-image" alt="Symptoms of Depression">
+        </div>
+        <div class="col-md-6">
+          <h4 class="fw-semibold">Common Symptoms</h4>
+          <p>Depression may look different in each person, but common signs include:</p>
+          <ul>
+            <li>Persistent sadness, anxiety, or "emptiness"</li>
+            <li>Loss of interest in hobbies or relationships</li>
+            <li>Fatigue, low energy, or sleep disturbances</li>
+            <li>Appetite or weight changes</li>
+            <li>Difficulty concentrating, remembering, or decision-making</li>
+            <li>Feelings of worthlessness or guilt</li>
+            <li>Thoughts of death or suicide</li>
+          </ul>
+          <p>Experiencing multiple of these symptoms over two weeks may indicate clinical depression.</p>
+        </div>
+      </div>
+  
+      <!-- Section 4: Coping & Management -->
+      <div class="row align-items-center mb-5 flex-md-row-reverse">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/p4.png' %}" class="img-fluid rounded uniform-image" alt="Symptoms of Depression">
+        </div>
+        <div class="col-md-6">
+          <h4 class="fw-semibold">Coping and Self-Care Strategies</h4>
+          <p>While professional support is crucial, personal coping strategies can support recovery:</p>
+          <ul>
+            <li>Establish a regular sleep and meal schedule</li>
+            <li>Practice mindfulness, yoga, or meditation daily</li>
+            <li>Engage in light exercise or nature walks</li>
+            <li>Reduce social media and screen time</li>
+            <li>Stay socially connected with trusted friends or family</li>
+          </ul>
+          <p>Self-care isn't a cure, but it plays a vital role in stabilizing day-to-day mental health.</p>
+        </div>
+      </div>
+  
+      <!-- Section 5: Treatment Options -->
+      <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/p5.png' %}" class="img-fluid rounded uniform-image" alt="Treatment Options">
+        </div>
+        <div class="col-md-6">
+          <h4 class="fw-semibold">Treatment Options</h4>
+          <p>Effective treatments are available, including:</p>
+          <ul>
+            <li><strong>Psychotherapy:</strong> Cognitive Behavioral Therapy (CBT), interpersonal therapy, etc.</li>
+            <li><strong>Medications:</strong> Antidepressants (SSRIs, SNRIs) prescribed by a psychiatrist</li>
+            <li><strong>Lifestyle interventions:</strong> Exercise, diet, and sleep hygiene</li>
+            <li><strong>Alternative therapies:</strong> Music therapy, journaling, art therapy</li>
+          </ul>
+          <p>
+            A customized treatment plan under professional supervision is the most effective route to recovery.
+          </p>
+        </div>
+      </div>
+  
+      <!-- Section 6: Support Systems & Helplines -->
+      
+  
+    </div>
+  </section>
+  
+    <!-- You can dynamically load data using Django later -->
+{% endblock %}

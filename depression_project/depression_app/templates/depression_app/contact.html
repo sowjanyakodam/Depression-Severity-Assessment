@@ -1,0 +1,265 @@
+{% extends 'depression_app/base.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: #f5f7fa;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  h3, h4 {
+    color: #1f2937;
+  }
+
+  .card-title {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-body ul li {
+    margin-bottom: 0.5rem;
+    color: #374151;
+  }
+
+  .card-body a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+  .card-body a:hover {
+    text-decoration: underline;
+  }
+
+  .btn-primary {
+    background-color: #1e3a8a;
+    border-color: #1e3a8a;
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .alert-danger {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+  }
+
+  /* Feedback Modal Styling */
+  #feedbackModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+  }
+
+  #feedbackModal.show {
+    display: flex;
+  }
+
+  #feedbackModalContent {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 90%;
+    max-width: 650px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+
+  #closeModal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+  }
+
+  #closeModal:hover {
+    color: #111827;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">📞 Depression Support Contacts</h3>
+    <p class="text-center mb-5">Reach out to these trusted organizations and professionals for mental health support in India and globally.</p>
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">🧠 Govt. & NGO Mental Health Helplines</h5>
+            <ul>
+              <li><strong>AASRA:</strong> <a href="tel:+912227546669">+91-22-2754 6669</a></li>
+              <li><strong>iCall (TISS):</strong> <a href="tel:+919152987821">+91 9152987821</a></li>
+              <li><strong>Samaritans Mumbai:</strong> <a href="tel:+918422984528">+91 84229 84528</a></li>
+              <li><strong>Vandrevala Foundation:</strong> <a href="tel:18602662345">1860 266 2345</a> / <a href="tel:+919999666555">9999 666 555</a></li>
+              <li><strong>Tele MANAS:</strong> <a href="tel:14416">14416</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">🏥 Hospitals Offering Mental Health Services</h5>
+            <ul>
+              <li><strong>NIMHANS (Bangalore):</strong> <a href="https://nimhans.ac.in" target="_blank">nimhans.ac.in</a></li>
+              <li><strong>AIIMS (Delhi):</strong> <a href="https://www.aiims.edu/" target="_blank">aiims.edu</a></li>
+              <li><strong>Sree Chitra (Kerala):</strong> Neuropsychiatric support</li>
+              <li><strong>TISS (Mumbai):</strong> Counseling outreach services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">🩺 Notable Mental Health Professionals</h5>
+            <ul>
+              <li><strong>Dr. Soumitra Pathare</strong> – CMHLP Director</li>
+              <li><strong>Dr. Nimesh Desai</strong> – Former IHBAS Director</li>
+              <li><strong>Dr. Alok Sarin</strong> – Sitaram Bhartia Institute</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">🌐 Global Mental Health Resources</h5>
+            <ul>
+              <li><strong>WHO Depression:</strong> <a href="https://www.who.int/news-room/fact-sheets/detail/depression" target="_blank">who.int/depression</a></li>
+              <li><strong>BetterHelp:</strong> <a href="https://www.betterhelp.com" target="_blank">betterhelp.com</a></li>
+              <li><strong>7 Cups:</strong> <a href="https://www.7cups.com" target="_blank">7cups.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-danger mt-5 text-center fw-bold rounded-pill">
+      🚨 If you're in immediate danger or crisis, please call local emergency services.
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="mt-5 text-center">
+      <h4 class="fw-bold">💬 We Value Your Feedback</h4>
+      <p>Let us know how we can improve this page or our platform.</p>
+      <button id="giveFeedbackBtn" class="btn btn-primary">Give Feedback</button>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" tabindex="-1">
+  <div id="feedbackModalContent">
+    <button id="closeModal" aria-label="Close feedback form">&times;</button>
+    <h2 id="feedbackModalTitle">Your Feedback Matters</h2>
+    <p>Please share your experience with this page or our depression detection tool.</p>
+    <form id="feedback-form" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+        <input type="text" id="name" name="name" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email (optional)</label>
+        <input type="email" id="email" name="email" class="form-control" />
+      </div>
+      <div class="mb-3">
+        <label for="rating" class="form-label">Rating <span class="text-danger">*</span></label>
+        <select id="rating" name="rating" class="form-select" required>
+          <option value="" disabled selected>Select a rating</option>
+          <option value="5">★★★★★ - Excellent</option>
+          <option value="4">★★★★ - Good</option>
+          <option value="3">★★★ - Average</option>
+          <option value="2">★★ - Poor</option>
+          <option value="1">★ - Very Poor</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Feedback <span class="text-danger">*</span></label>
+        <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark w-100">Submit Feedback</button>
+      <p id="form-status" class="mt-3 fw-bold text-success" style="display: none;"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  const feedbackModal = document.getElementById('feedbackModal');
+  const giveFeedbackBtn = document.getElementById('giveFeedbackBtn');
+  const closeModalBtn = document.getElementById('closeModal');
+  const form = document.getElementById('feedback-form');
+  const statusText = document.getElementById('form-status');
+
+  giveFeedbackBtn.addEventListener('click', () => {
+    feedbackModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    form.name.focus();
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    feedbackModal.style.display = 'none';
+    document.body.style.overflow = '';
+  });
+
+  feedbackModal.addEventListener('click', (e) => {
+    if (e.target === feedbackModal) closeModalBtn.click();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && feedbackModal.style.display === 'flex') closeModalBtn.click();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { name, rating, message } = form;
+    if (!name.value.trim() || !rating.value || !message.value.trim()) {
+      alert('Please fill out all required fields.');
+      return;
+    }
+
+    statusText.style.display = 'block';
+    statusText.textContent = 'Submitting...';
+    statusText.classList.remove('text-success');
+    statusText.classList.add('text-primary');
+
+    setTimeout(() => {
+      statusText.textContent = '✅ Thank you for your feedback!';
+      statusText.classList.remove('text-primary');
+      statusText.classList.add('text-success');
+      form.reset();
+      setTimeout(() => closeModalBtn.click(), 1500);
+    }, 1200);
+  });
+</script>
+{% endblock content %}

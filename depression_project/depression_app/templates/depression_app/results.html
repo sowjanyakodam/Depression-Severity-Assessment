@@ -1,0 +1,58 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        .severity-severe {
+            color: #d9534f;
+            font-weight: bold;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d43f3a;
+        }
+
+        .severity-moderate {
+            color: #f0ad4e;
+            font-weight: bold;
+            background-color: #fcf8e3;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d8b054;
+        }
+
+        .severity-mild {
+            color: #5cb85c;
+            font-weight: bold;
+            background-color: #dff0d8;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #4cae4c;
+        }
+    </style>
+</head>
+<body>
+    <h3>Prediction Result:</h3>
+
+    <p><strong>Binary Result:</strong> {{ binary_result }}</p>
+
+    {% if severity_result %}
+        {% set severity_lower = severity_result.lower() %}
+        <p>
+            <strong>Severity:</strong>
+            {% if "severe" in severity_lower %}
+                <span class="severity-severe">🔥 {{ severity_result }}</span>
+            {% elif "moderate" in severity_lower %}
+                <span class="severity-moderate">⚠️ {{ severity_result }}</span>
+            {% elif "mild" in severity_lower %}
+                <span class="severity-mild">✅ {{ severity_result }}</span>
+            {% else %}
+                <span>{{ severity_result }}</span>
+            {% endif %}
+        </p>
+    {% endif %}
+
+    <img src="{{ image_url }}" width="200">
+</body>
+</html>

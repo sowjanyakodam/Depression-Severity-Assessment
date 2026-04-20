@@ -1,0 +1,262 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+  font-family: 'Lato', sans-serif;
+}
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Override Bootstrap navbar colors */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #7AD3C9, #9487C1) !important; /* Teal to Purple gradient */
+    padding: 10px 30px;
+    flex-wrap: wrap;
+    /*box-shadow: 0 4px 6px #3B9FA4;  Teal shadow */
+
+}
+
+/* Remove Bootstrap's light background override */
+.navbar-light.bg-light {
+    background: none !important;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    
+}
+
+.logo {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 1.5em;
+    color: #2A2F35 !important; /* FaceFeel Text Color */
+}
+
+.brand-text p {
+    margin: 0;
+    margin: 0;
+    font-size: 0.8em;
+    color: #2A2F35 !important;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar links */
+.nav-links a,
+.navbar-nav .nav-link {
+    text-decoration: none;
+    color: #2A2F35 !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.navbar-nav .nav-link:hover,
+.nav-links a:focus,
+.navbar-nav .nav-link:focus {
+    text-decoration: underline;
+    color: #40376A !important; /* Purple hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 10px;
+    }
+}
+
+.content {
+    background: #fff;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Footer override */
+footer.bg-dark {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+}
+
+.hero-message {
+    text-align: center;
+    margin: 60px auto;
+    padding: 20px;
+    max-width: 800px;
+    color: #333333;
+}
+
+.hero-message h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.hero-message p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #555555;
+}
+
+.split-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.left-carousel, .right-content {
+    flex: 1 1 45%;
+}
+
+.carousel-item img {
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.carousel-caption {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.right-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.right-content p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Buttons override */
+.btn.btn-primary {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 6px;
+    background-color: #007bff !important;
+    border: none !important;
+    color: #ffffff !important;
+    transition: background-color 0.3s ease;
+}
+
+.btn.btn-primary:hover {
+    background-color: #0056b3 !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.login-card {
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.btn-login {
+    background-color: #007bff;
+    color: white;
+}
+
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.uniform-image {
+    width: 60%;
+    max-width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.history-img {
+    max-height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Dropdown menu overrides */
+.navbar .dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #ddd;
+}
+
+.navbar .dropdown-menu .dropdown-item,
+.navbar .dropdown-menu .dropdown-item-text {
+    color: #333333 !important;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+    background-color: #f0f0f0 !important;
+    color: #007bff !important;
+}
+
+.navbar .dropdown-menu .dropdown-item-text {
+    padding: 10px 20px;
+}
+
+/* Modal backdrop */
+#feedbackModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#feedbackModal[aria-hidden="false"] {
+    opacity: 1;
+    display: flex;
+}
+
+/* Modal content */
+#feedbackModal > div {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    max-width: 700px;
+    width: 100%;
+}
